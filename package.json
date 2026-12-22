@@ -1,4 +1,5 @@
 {
+  "license": "SEE LICENSE IN LICENSE",
   "devDependencies": {
     "vitepress": "^1.6.3"
   },
