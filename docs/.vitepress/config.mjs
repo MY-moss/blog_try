@@ -1,133 +1,49 @@
 import { defineConfig } from 'vitepress';
 
-// https://vitepress.dev/reference/site-config
-export default defineConfig({
-  base: "/blog_try/",
-  head: [["link", { rel: "icon", href: "../assets/logo2.jpg" }]],
-  title: "moyangspace",   //左上角标题
-  description: "A VitePress Site",
-  themeConfig: {
-    logo:'../assets/logo5.png',
-  
-    outlineTitle:"文章目录",
-    outline:[2,6],
-    // https://vitepress.dev/reference/default-theme-config
-    nav: [
-      { text: '首页' , link: '/' },
-      { text: '示例', link: '/markdown-examples' },
-      {
-        text: '科技',
-        items: [
-            {
-                text: '第1篇',
-                items: [
-                    { text: '第1节', link: '../../txt/tech/txt1.md' },
-                    { text: 'section-A-2', link: '/test/sectionA-2' },
-                    { text: 'section-A-3', link: '/test/sectionA-3' },
-                ]
-            },
-            { 
-                text: 'item-3-B', 
-                items: [
-                    {text: 'section-B-1', link: '/test/setctionB-1'},
-                    {text: 'section-B-2', link: '/test/setctionB-2'},
-                    {text: 'section-B-3', link: '/test/setctionB-3'},
-                ]
-            },
-            { text: '作文', link: '../../txt/essay/txt1.md' },
-        ]
-      },
-      {
-        text: 'CTF',
-        items: [
-            {
-                text: '比赛wp',
-                items: [
-                    { text: 'section-A-1', link: '../../txt/match/CTF/txt1.md' },
-                    { text: 'section-A-2', link: '/test/sectionA-2' },
-                    { text: 'section-A-3', link: '/test/sectionA-3' },
-                ]
-            },
-            { 
-                text: '练习wp', 
-                items: [
-                    {text: 'section-B-1', link: '../../txt/match/practice/txt1.md'},
-                    {text: 'section-B-2', link: '/test/setctionB-2'},
-                    {text: 'section-B-3', link: '/test/setctionB-3'},
-                ]
-            },
-            { text: 'item-3-3', link: '/item3/3' },
-            { text: 'item-3-4', link: '/item3/4' }
-        ]
-      },
-    ] ,
+const base = '/blog_try/';
+const sections = [
+  { text: '随笔', items: [
+    { text: '排版测试', link: '/txt/essay/txt1' },
+    { text: '随笔 02（留档）', link: '/txt/essay/txt2' },
+  ] },
+  { text: '技术笔记', items: [
+    { text: '技术笔记 01（留档）', link: '/txt/tech/txt1' },
+    { text: '技术笔记 02（留档）', link: '/txt/tech/txt2' },
+  ] },
+  { text: '比赛与练习', items: [
+    { text: '比赛 01（留档）', link: '/txt/match/CTF/txt1' },
+    { text: '比赛 02（留档）', link: '/txt/match/CTF/txt2' },
+    { text: '练习 01（留档）', link: '/txt/match/practice/txt1' },
+    { text: '练习 02（留档）', link: '/txt/match/practice/txt2' },
+  ] },
+];
+const examples = [
+  { text: 'Markdown 示例', link: '/markdown-examples' },
+  { text: 'Runtime API 示例', link: '/api-examples' },
+];
 
-    sidebar: {
-      '/txt/essay/':[
-        { 
-          text: 'Examples',
-          items: [
-            { text: 'Markdown 演示', link: '/markdown-examples' },
-            { text: 'Runtime API 演示', link: '/api-examples' }
-          ]
-        },
-        { 
-          text: 'Examples2',
-          items: [
-            { text: 'Markdown 演示2', link: '/markdown-examples' },
-            { text: 'Runtime API 演示2', link: '/api-examples' }
-          ]
-        }    
-      ],
-      '/txt/tech/':[
-        { 
-          text: 'Examples',
-          items: [
-            { text: 'Markdown 演示', link: '/markdown-examples' },
-            { text: 'Runtime API 演示', link: '/api-examples' }
-          ]
-        },
-        { 
-          text: 'Examples2',
-          items: [
-            { text: 'Markdown 演示2', link: '/markdown-examples' },
-            { text: 'Runtime API 演示2', link: '/api-examples' }
-          ]
-        }    
-      ],
-      '/txt/match/CTF/':[
-        { 
-          text: 'Examples',
-          items: [
-            { text: 'Markdown 演示', link: '/markdown-examples' },
-            { text: 'Runtime API 演示', link: '/api-examples' }
-          ]
-        },
-        { 
-          text: 'Examples2',
-          items: [
-            { text: 'Markdown 演示2', link: '/markdown-examples' },
-            { text: 'Runtime API 演示2', link: '/api-examples' }
-          ]
-        }    
-      ],
-      '/txt/match/practice/':[
-        { 
-          text: 'Examples',
-          items: [
-            { text: 'Markdown 演示', link: '/markdown-examples' },
-            { text: 'Runtime API 演示', link: '/api-examples' }
-          ]
-        },
-        { 
-          text: 'Examples2',
-          items: [
-            { text: 'Markdown 演示2', link: '/markdown-examples' },
-            { text: 'Runtime API 演示2', link: '/api-examples' }
-          ]
-        }    
-      ],
-    },
+export default defineConfig({
+  base,
+  lang: 'zh-CN',
+  head: [['link', { rel: 'icon', href: base + 'assets/logo2.jpg' }]],
+  title: 'moyangspace',
+  description: '墨阳的空间：个人随笔、技术笔记与 VitePress 排版实验。',
+  // VitePress hydrates the error route on the client. Keep a way home without JS.
+  transformHtml(html, _file, { page }) {
+    if (page !== '404.md') return html;
+    return html.replace('</body>', `<noscript><main><h1>页面不存在</h1><a href="${base}">返回首页</a></main></noscript></body>`);
+  },
+  themeConfig: {
+    notFound: { title: '页面不存在', quote: '这个地址没有对应的页面。', linkText: '返回首页', linkLabel: '返回首页' },
+    logo: { src: '/assets/logo5.png', alt: '墨阳的空间' },
+    outlineTitle: '文章目录',
+    outline: [2, 6],
+    nav: [
+      { text: '首页', link: '/' },
+      { text: '文章目录', link: '/txt/menu' },
+      { text: '示例', items: examples },
+    ],
+    sidebar: { '/txt/': sections },
 
     socialLinks: [
       { icon: 'github', link: 'https://github.com/MY-moss' }  //用于实现右上角的自己账号的转跳

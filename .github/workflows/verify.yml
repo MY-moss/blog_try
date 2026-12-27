@@ -1,0 +1,26 @@
+name: Verify static site
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Check generated files are not tracked
+        shell: bash
+        run: |
+          paths=$(git ls-files -- node_modules docs/.vitepress/dist docs/.vitepress/cache)
+          if [[ -n "$paths" ]]; then echo "Generated files are tracked"; exit 1; fi
+      - run: npm ci --no-audit --no-fund
+      - run: npm run verify
