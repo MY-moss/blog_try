@@ -34,6 +34,4 @@ npm run docs:preview
 
 分支和拉取请求的验证工作流只读，不发布。原有 Pages 工作流独立管理部署。
 
-> **NO CLAUDE · MITNC-1.0** — [License](LICENSE)
-> The project’s original work is offered under the MIT + NO CLAUDE license. The exclusion targets Anthropic and its covered systems as defined in the license; independent users retain the rights it grants.
-> Prior MIT grants remain valid for copies already received under those terms. Third-party and upstream materials retain their own copyright and license notices.
+> 项目原创内容采用 [MIT 许可证](LICENSE)。第三方代码、依赖和资源保留各自的许可证与版权声明。
